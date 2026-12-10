@@ -83,7 +83,7 @@ html[data-theme="light"] .hero-card{background:rgba(255,255,255,.88)}
 .main-card div{flex:1}
 .live-badge{color:var(--accent);font-size:.75rem;letter-spacing:1px}
 .float-a{top:0;right:0;animation-delay:.6s}
-.float-b{bottom:26px;left:0;animation-delay:1.2s}
+.float-b{bottom:64px;left:0;animation-delay:1.2s}
 .float-c{bottom:-6px;right:12px;animation-delay:1.8s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .marquee{border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;padding:14px 0;background:rgba(255,255,255,.02)}
@@ -94,7 +94,7 @@ html[data-theme="light"] .hero-card{background:rgba(255,255,255,.88)}
 /* About */
 .about-grid{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:start;margin-top:28px}
 .about-portrait{margin:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
-.about-portrait img{width:100%;aspect-ratio:1;object-fit:cover}
+.about-portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center}
 .about-portrait figcaption{padding:18px 20px}
 .about-portrait figcaption strong{display:block;font-family:var(--font-display);font-size:1.15rem}
 .about-portrait figcaption span{color:var(--muted);font-size:.9rem}
@@ -201,6 +201,9 @@ html[data-theme="light"] .hero-card{background:rgba(255,255,255,.88)}
   .menu-btn{display:inline-flex;align-items:center;justify-content:center}
   .header-actions .btn-small{display:none}
   .hero-stats{grid-template-columns:1fr 1fr;gap:18px}
+  .hero-visual{display:flex;flex-direction:column;gap:10px;min-height:0}
+  .hero-visual .hero-card{position:static;animation:none}
+  .hero-photo{margin:0 auto}
   .skills-grid,.projects-grid,.services-grid,.contact-grid{grid-template-columns:1fr}
   .more-builds ul{grid-template-columns:1fr}
   .about-facts{grid-template-columns:1fr}
