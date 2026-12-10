@@ -41,8 +41,11 @@ Cookies Vault, RIDH, DarkGPT and Software Manager.
 
 ## Honest limits
 
-- No photo of Brent was available in the workspace, so the BGB×TECH
-  logo is used as the portrait — no other person's photo is used.
+- Brent's graduation photo (sent 2026-12-10) is embedded in `index.html`
+  as a data URI, optimized to 800px / ~40 KB — the GitHub tool cannot
+  upload binary image files, so the photo lives in the HTML itself
+  rather than as a separate file. The original is kept at
+  `workspace/user/files/1000304981_1_vcup.jpg`.
 - No CV exists for Brent, so there is no Download CV button.
 - Skill levels are qualitative (Advanced / Strong), not invented
   percentages. Stats are real: 16+ shipped builds, 6,195 Live TV
