@@ -28,8 +28,9 @@ main,footer{position:relative;z-index:1}
 
 /* header */
 .site-header{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,20px);background:linear-gradient(#000c,#0000)}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:Archivo,sans-serif;font-weight:800;font-stretch:120%;font-size:20px;letter-spacing:.01em}
-.brand-mark{display:grid;place-items:center;width:40px;height:40px;border:2px solid #fff;border-radius:50%;font-size:13px;font-weight:900;letter-spacing:.02em;background:#0008}
+.brand{display:flex;align-items:center;gap:11px;flex:none;white-space:nowrap;text-decoration:none;font-family:Archivo,sans-serif;font-weight:800;font-stretch:120%;font-size:20px;letter-spacing:.01em}
+.brand-mark{display:grid;place-items:center;flex:none;width:40px;height:40px;border:2px solid #fff;border-radius:50%;font-size:13px;font-weight:900;letter-spacing:.02em;background:#0008}
+.brand-word{white-space:nowrap}
 #siteNav{display:flex;gap:clamp(18px,3vw,38px);align-items:center}
 #siteNav a{text-decoration:none;color:#e6e6e6;font-size:15px;text-shadow:0 1px 12px #000}
 #siteNav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
@@ -110,7 +111,9 @@ footer p{margin:0}
   .hero{padding-top:112px}
 }
 @media(max-width:640px){
-  .menu-btn{display:block}
+  .brand{font-size:18px;gap:9px}
+  .brand-mark{width:38px;height:38px}
+  .menu-btn{display:block;flex:none}
   #siteNav{position:absolute;top:72px;right:16px;left:16px;flex-direction:column;align-items:stretch;gap:0;background:#0a0a0af2;border:1px solid #2c2c2c;border-radius:16px;padding:10px;display:none}
   #siteNav.open{display:flex}
   #siteNav a{padding:13px 14px}
