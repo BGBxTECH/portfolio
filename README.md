@@ -2,8 +2,8 @@
 
 Fully editable source files for Brent Bingil's portfolio, rebuilt in a
 black-gallery style: pure black background, white ink, Archivo wide titles,
-Inter body text, and a particle cloud behind the content that morphs
-sphere → ring → grid as you scroll and reacts to the mouse.
+Inter body text, and a huge dense dotted particle sphere and faint geometric line
+network behind the hero, slowly rotating and reacting to the mouse.
 
 This is **original code written for Brent**. It is not a copy of any other
 person's website — no other person's name, photo, contact details, projects,
@@ -60,13 +60,10 @@ turns itself off for visitors who prefer reduced motion.
 
 ## Honest notes
 
-- This version is **not deployed yet**. Brent's current live portfolio is
-  untouched. Deploy this one only when he says so.
+- Live at https://bgbxtech.github.io/portfolio/ and
+  https://portfolio-bgbxtech.vercel.app/ (deployed from the
+  portfolio-black-deploy copy, where the photo is embedded as a data URI
+  because the GitHub push tool is text-only; this ZIP keeps it separate).
 - Android apps (Zeroflix, CleanTV Mobile, Live TV) are shown as cards
   without download buttons, since there is no public download link to point to.
 - No phone number, CV, certificates, statistics, or prices were invented.
-
-
-## Deployed version note
-
-The live deployed `index.html` (GitHub Pages / Vercel, repo BGBxTECH/portfolio) embeds Brent's photo as a data URI because the GitHub snapshot push is UTF-8 text only and cannot push the binary `assets/brent.jpg`. The source ZIP keeps `assets/brent.jpg` as a separate file. Design and content are otherwise identical.

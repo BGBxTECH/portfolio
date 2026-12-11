@@ -30,6 +30,7 @@
       if (e.target.tagName === "A") {
         nav.classList.remove("open");
         btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-label", "Open menu");
       }
     });
   }
@@ -47,84 +48,151 @@
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
 
-  /* Particle cloud: sphere -> ring -> grid as you scroll, follows mouse.
-     Plain 2D canvas, so it works even where WebGL is unavailable. */
+  /* Typewriter: "I am a ___" */
+  var typed = document.getElementById("typed");
+  if (typed && !reduced) {
+    var words = ["Android Developer", "Web Builder", "App Creator", "Bot Developer"];
+    var wi = 0, ci = words[0].length, deleting = false;
+    (function tick() {
+      var word = words[wi];
+      if (!deleting) {
+        if (ci < word.length) { ci++; typed.textContent = word.slice(0, ci); setTimeout(tick, 65); }
+        else { deleting = true; setTimeout(tick, 1700); }
+      } else {
+        if (ci > 0) { ci--; typed.textContent = word.slice(0, ci); setTimeout(tick, 34); }
+        else { deleting = false; wi = (wi + 1) % words.length; setTimeout(tick, 320); }
+      }
+    })();
+  }
+
+  /* Dense dotted sphere + faint geometric line network.
+     Plain 2D canvas projection of a fibonacci sphere: thousands of dots,
+     slowly rotating, tilting toward the mouse, fading back after the hero. */
   var canvas = document.getElementById("particles");
-  if (!canvas || reduced) return;
+  if (!canvas) return;
   var ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  var mouse = { x: -9999, y: -9999 };
-  var points = [];
+  var W = 0, H = 0, dpr = 1;
+  var mouse = { x: -9999, y: -9999, tx: 0, ty: 0, rx: 0, ry: 0 };
+  var dots = [], nodes = [], edges = [];
+  var running = true, rafId = 0;
 
   function build() {
     W = window.innerWidth; H = window.innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
+    dpr = Math.min(window.devicePixelRatio || 1, W < 640 ? 1.25 : 1.5);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var count = W < 640 ? 260 : 520;
-    points = [];
-    var cols = Math.ceil(Math.sqrt(count * (W / Math.max(H, 1))));
+
+    var count = W < 640 ? 1700 : 3600;
+    dots = [];
+    var golden = Math.PI * (3 - Math.sqrt(5));
     for (var i = 0; i < count; i++) {
-      // sphere (fibonacci distribution, projected)
-      var t = i / count, phi = Math.acos(1 - 2 * t), theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      // ring
-      var a = (i / count) * Math.PI * 2, rr = 0.72 + (i % 7) * 0.045;
-      // grid
-      var gx = (i % cols) / Math.max(cols - 1, 1), gy = Math.floor(i / cols) / Math.max(Math.ceil(count / cols) - 1, 1);
-      points.push({
-        sphere: [Math.sin(phi) * Math.cos(theta), Math.cos(phi), Math.sin(phi) * Math.sin(theta)],
-        ring: [Math.cos(a) * rr, Math.sin(a) * rr * 0.42, Math.sin(a)],
-        grid: [(gx - 0.5) * 2.1, (gy - 0.5) * 1.5, 0],
-        seed: Math.random() * Math.PI * 2,
-        x: W / 2, y: H / 2
-      });
+      var y = 1 - (i / (count - 1)) * 2;
+      var r = Math.sqrt(Math.max(0, 1 - y * y));
+      var th = golden * i;
+      dots.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+    }
+
+    // geometric network nodes (seeded so layout is stable across resizes)
+    nodes = []; edges = [];
+    var seed = 42;
+    function rand() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    var nCount = W < 640 ? 18 : 30;
+    for (var n = 0; n < nCount; n++) {
+      nodes.push({ x: rand(), y: rand(), p: rand() * Math.PI * 2, s: 0.4 + rand() * 0.8 });
+    }
+    for (var a = 0; a < nCount; a++) {
+      for (var b = a + 1; b < nCount; b++) {
+        var dx = nodes[a].x - nodes[b].x, dy = nodes[a].y - nodes[b].y;
+        if (dx * dx + dy * dy < 0.09) edges.push([a, b]);
+      }
     }
   }
 
-  function mix(a, b, t) { return a + (b - a) * t; }
-
-  function frame(now) {
-    var doc = document.documentElement;
-    var max = Math.max(doc.scrollHeight - H, 1);
-    var progress = Math.min(window.scrollY / max, 1);      // 0..1 down the page
-    var stage = progress * 2;                                // 0 sphere, 1 ring, 2 grid
-    var cx = W * (W < 900 ? 0.5 : 0.72), cy = H * 0.46;
-    var scale = Math.min(W, H) * 0.34;
-    var rot = now * 0.00008;
-    var cosR = Math.cos(rot), sinR = Math.sin(rot);
-
+  function draw(now) {
     ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < points.length; i++) {
-      var p = points[i], from, to, local;
-      if (stage < 1) { from = p.sphere; to = p.ring; local = stage; }
-      else { from = p.ring; to = p.grid; local = stage - 1; }
-      var x3 = mix(from[0], to[0], local);
-      var y3 = mix(from[1], to[1], local);
-      var z3 = mix(from[2], to[2], local);
-      var xr = x3 * cosR - z3 * sinR;
-      var zr = x3 * sinR + z3 * cosR;
-      var depth = 1 / (1.9 - zr * 0.45);
-      var tx = cx + xr * scale * depth * 1.6 + Math.sin(now * 0.001 + p.seed) * 3;
-      var ty = cy + y3 * scale * depth * 1.6 + Math.cos(now * 0.0009 + p.seed) * 3;
+
+    // fade the sphere back once past the hero so sections stay readable
+    var past = Math.min(Math.max(window.scrollY / Math.max(H, 1), 0), 1);
+    var fade = 1 - past * 0.72;
+
+    // line network
+    ctx.lineWidth = 1;
+    for (var e = 0; e < edges.length; e++) {
+      var A = nodes[edges[e][0]], B = nodes[edges[e][1]];
+      var ax = (A.x + Math.sin(now * 0.00008 * A.s + A.p) * 0.012) * W;
+      var ay = (A.y + Math.cos(now * 0.00007 * A.s + A.p) * 0.012) * H;
+      var bx = (B.x + Math.sin(now * 0.00008 * B.s + B.p) * 0.012) * W;
+      var by = (B.y + Math.cos(now * 0.00007 * B.s + B.p) * 0.012) * H;
+      ctx.strokeStyle = "rgba(255,255,255," + (0.10 * fade + 0.03).toFixed(3) + ")";
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+    }
+
+    // sphere geometry: huge, right of centre, bleeding off the edge
+    var mobile = W < 900;
+    var cx = W * (mobile ? 0.82 : 0.71);
+    var cy = H * (mobile ? 0.40 : 0.50);
+    var R = mobile ? W * 0.78 : Math.min(W * 0.44, H * 0.72);
+
+    mouse.rx += (mouse.tx - mouse.rx) * 0.04;
+    mouse.ry += (mouse.ty - mouse.ry) * 0.04;
+    var rotY = now * 0.000055 + mouse.rx;
+    var rotX = 0.42 + mouse.ry;
+    var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    var cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i];
+      var x = d[0] * cosY - d[2] * sinY;
+      var z = d[0] * sinY + d[2] * cosY;
+      var y = d[1] * cosX - z * sinX;
+      z = d[1] * sinX + z * cosX;
+      var depth = (z + 1) / 2;                    // 0 back, 1 front
+      var px = cx + x * R;
+      var py = cy + y * R;
 
       // gentle push away from the mouse
-      var dx = tx - mouse.x, dy = ty - mouse.y, d2 = dx * dx + dy * dy;
-      if (d2 < 14400) { var d = Math.sqrt(d2) || 1, f = (120 - d) / 120 * 26; tx += dx / d * f; ty += dy / d * f; }
+      var mdx = px - mouse.x, mdy = py - mouse.y, md2 = mdx * mdx + mdy * mdy;
+      if (md2 < 16900) {
+        var md = Math.sqrt(md2) || 1, f = (130 - md) / 130 * 22;
+        px += mdx / md * f; py += mdy / md * f;
+      }
+      if (px < -4 || px > W + 4 || py < -4 || py > H + 4) continue;
 
-      p.x += (tx - p.x) * 0.07; p.y += (ty - p.y) * 0.07;
-      var alpha = 0.14 + depth * 0.5;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 0.7 + depth * 1.5, 0, Math.PI * 2);
+      var size = 0.55 + depth * 1.35;
+      var alpha = (0.10 + depth * 0.82) * fade;
       ctx.fillStyle = "rgba(255,255,255," + alpha.toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.arc(px, py, size, 0, Math.PI * 2);
       ctx.fill();
     }
-    requestAnimationFrame(frame);
   }
 
-  window.addEventListener("resize", build);
-  window.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-  window.addEventListener("pointerleave", function () { mouse.x = -9999; mouse.y = -9999; });
+  function frame(now) {
+    if (!running) return;
+    draw(now);
+    rafId = requestAnimationFrame(frame);
+  }
+
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { build(); if (reduced) draw(0); }, 150);
+  });
+  window.addEventListener("pointermove", function (e) {
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    mouse.tx = (e.clientX / Math.max(W, 1) - 0.5) * 0.55;
+    mouse.ty = (e.clientY / Math.max(H, 1) - 0.5) * 0.35;
+  }, { passive: true });
+  document.addEventListener("pointerleave", function () { mouse.x = -9999; mouse.y = -9999; });
+  document.addEventListener("visibilitychange", function () {
+    if (reduced) return;
+    if (document.hidden) { running = false; cancelAnimationFrame(rafId); }
+    else if (!running) { running = true; rafId = requestAnimationFrame(frame); }
+  });
+
   build();
-  requestAnimationFrame(frame);
+  if (reduced) { draw(0); }
+  else { rafId = requestAnimationFrame(frame); }
 })();
