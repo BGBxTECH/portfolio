@@ -1,64 +1,72 @@
-# Brent Bingil | BGB×TECH — Portfolio
+# Brent Bingil | BGB×TECH — Portfolio (Black Style)
 
-Complete redesign of the old portfolio template into a premium, modern,
-fully responsive personal portfolio for **Brent Bingil | BGB×TECH**.
+Fully editable source files for Brent Bingil's portfolio, rebuilt in a
+black-gallery style: pure black background, white ink, Archivo wide titles,
+Inter body text, and a particle cloud behind the content that morphs
+sphere → ring → grid as you scroll and reacts to the mouse.
 
-## What changed
+This is **original code written for Brent**. It is not a copy of any other
+person's website — no other person's name, photo, contact details, projects,
+or certificates are included.
 
-The uploaded ZIP was not Brent's site — it was a template portfolio for
-Akshay Kumar Talanki (KL University, akshaytalanki.netlify.app), with his
-name, photos, email, phone and CV. None of that personal content was
-reused. Only the *section idea* (Home / About / Skills / Contact) was
-kept; everything else was rebuilt from scratch around Brent's real work.
+Credit line: **Developer by Brent Bingil | BGB×TECH 🇵🇭**
 
-## Stack
+## Files
 
-- HTML5, CSS3, JavaScript — no frameworks, no build step
-- Dark-first BGB×TECH identity (deep navy `#04081a`, emerald `#22d3a5`,
-  blue `#4f8cff`, violet `#b07cff`), with a light theme toggle
-- Sora + Inter via Google Fonts, system-font fallback
+```
+index.html          page content and sections
+css/style.css       all styling (responsive, mobile menu, reduced-motion)
+js/script.js        intro animation, menu, scroll reveal, particle canvas
+assets/brent.jpg    Brent's graduation photo (resized to 900×900 from his original)
+assets/logo.svg     BGB×TECH logo mark
+assets/favicon.svg  browser tab icon
+README.md           this file
+```
+
+The ZIP (`BGBxTECH-Portfolio-Black-Style.zip`) contains these files at the
+**zip root** — unzip it and `index.html` is right there, ready to deploy.
 
 ## Sections
 
-Hero · About · Skills · Projects (filterable) · Experience · Services · Contact
+Hero · About · Skills & Services · Selected Work (12 project cards with real
+live links where a site is public) · Journey · Services (message for a quote —
+no invented prices) · Contact · Footer.
 
-Projects link to real, live work: Zeroflix, CleanTV, MovieBox
-(`moviebox-bgb.vercel.app`), Live TV app, BGBVIDZ, KissKH, KCFE, HR
-Management System, BGB×TECH APK Protect bot, plus SignTyper, E-Voting,
-Cookies Vault, RIDH, DarkGPT and Software Manager.
+## Run it locally
 
-## Features
-
-- Fully responsive (desktop / tablet / mobile, mobile menu)
-- Dark / light theme, saved in `localStorage`
-- Scroll-spy nav, reveal-on-scroll, animated stat counters
-- Project filters (Android / Web / Bots & Tools / Enterprise)
-- Contact form that composes a `mailto:` to bgbxtech@gmail.com —
-  nothing is stored on the site, and no other person's form endpoint
-  (e.g. the old Formspree ID) is used
-- Copy-email button, back-to-top, skip link, focus states,
-  `prefers-reduced-motion` support, semantic HTML, SEO meta + JSON-LD
-
-## Honest limits
-
-- Brent's graduation photo (sent 2026-12-10) is embedded in `index.html`
-  as a data URI, optimized to 800px / ~40 KB — the GitHub tool cannot
-  upload binary image files, so the photo lives in the HTML itself
-  rather than as a separate file. The original is kept at
-  `workspace/user/files/1000304981_1_vcup.jpg`.
-- No CV exists for Brent, so there is no Download CV button.
-- Skill levels are qualitative (Advanced / Strong), not invented
-  percentages. Stats are real: 16+ shipped builds, 6,195 Live TV
-  channels, 500k+ browsable titles, 2 live Telegram bots.
-
-## Run locally
+Open `index.html` in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8000
-# open http://localhost:8000/
+# then visit http://localhost:8000
 ```
 
-## Deploy
+## Deploy anywhere
 
-Static site — deploy the folder as-is to Vercel or Cloudflare Pages.
-`vercel.json` sets clean URLs and security headers.
+- **Netlify:** drag this folder (or the ZIP) onto Netlify Drop.
+- **Vercel:** import the folder/repo — no build settings needed, it's static.
+- **GitHub Pages:** push these files to a repo and enable Pages on `main`.
+
+No build step, no dependencies except Google Fonts (Archivo + Inter).
+The particle effect is plain canvas 2D — no Three.js/WebGL required, and it
+turns itself off for visitors who prefer reduced motion.
+
+## Editing
+
+- Text and projects: edit `index.html`.
+- Colours and layout: edit the variables at the top of `css/style.css`.
+- Photo: replace `assets/brent.jpg` (keep the same filename).
+- Contact links are in the Contact section of `index.html`.
+
+## Honest notes
+
+- This version is **not deployed yet**. Brent's current live portfolio is
+  untouched. Deploy this one only when he says so.
+- Android apps (Zeroflix, CleanTV Mobile, Live TV) are shown as cards
+  without download buttons, since there is no public download link to point to.
+- No phone number, CV, certificates, statistics, or prices were invented.
+
+
+## Deployed version note
+
+The live deployed `index.html` (GitHub Pages / Vercel, repo BGBxTECH/portfolio) embeds Brent's photo as a data URI because the GitHub snapshot push is UTF-8 text only and cannot push the binary `assets/brent.jpg`. The source ZIP keeps `assets/brent.jpg` as a separate file. Design and content are otherwise identical.

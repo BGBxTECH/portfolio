@@ -1,18 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BGB×TECH logo">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a1230"/>
-      <stop offset="1" stop-color="#04081a"/>
-    </linearGradient>
-    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#22d3a5"/>
-      <stop offset=".55" stop-color="#4f8cff"/>
-      <stop offset="1" stop-color="#b07cff"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
-  <rect x="14" y="14" width="484" height="484" rx="84" fill="none" stroke="#22d3a5" stroke-opacity=".35" stroke-width="3"/>
-  <text x="256" y="252" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="800" fill="url(#word)">BGB</text>
-  <text x="256" y="340" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="800" letter-spacing="18" fill="#f2f5ff">TECH</text>
-  <text x="256" y="392" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="6" fill="#a9b4d6">BRENT BINGIL</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#fff"/><text x="32" y="42" font-family="Arial,sans-serif" font-size="26" font-weight="800" text-anchor="middle" fill="#000">B×</text></svg>
